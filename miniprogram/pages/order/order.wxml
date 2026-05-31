@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{activeTab === index ? 'active' : ''}}" 
+          wx:for="{{tabs}}" wx:key="index" 
+          bindtap="onTabChange" data-tab="{{index}}">
+      {{item}}
+    </view>
+  </view>
+
+  <view class="order-list" wx:if="{{orderList.length > 0}}">
+    <view class="order-item" wx:for="{{orderList}}" wx:key="order_no">
+      <view class="order-header">
+        <text class="store-name">🍽️ 点单小店</text>
+        <text class="order-status">{{statusMap[item.status]}}</text>
+      </view>
+      
+      <view class="order-goods">
+        <view class="good-item" wx:for="{{item.items}}" wx:for-item="good" wx:key="food_id">
+          <image class="good-image" src="{{good.image}}" mode="aspectFill"></image>
+          <view class="good-info">
+            <text class="good-name">{{good.name}}</text>
+            <text class="good-price">¥{{good.price}}</text>
+          </view>
+          <text class="good-quantity">x{{good.quantity}}</text>
+        </view>
+      </view>
+      
+      <view class="order-footer">
+        <text class="total-price">共{{item.items.length}}件 合计: ¥{{item.total_price}}</text>
+        <view class="order-btns">
+          <block wx:if="{{item.status === 0}}">
+            <button class="btn cancel" bindtap="cancelOrder" data-order-no="{{item.order_no}}">取消订单</button>
+            <button class="btn pay" bindtap="handlePay" data-order="{{item}}">去支付</button>
+          </block>
+          <block wx:elif="{{item.status === 2}}">
+            <button class="btn confirm" bindtap="confirmReceive" data-order-no="{{item.order_no}}">确认收货</button>
+          </block>
+          <block wx:elif="{{item.status === 3}}">
+            <button class="btn buy-again" bindtap="buyAgain" data-items="{{item.items}}">再次购买</button>
+            <button class="btn review-btn" bindtap="goReview" data-order="{{item}}">去评价</button>
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text class="empty-icon">📦</text>
+    <text class="empty-text">暂无订单</text>
+    <button class="go-shop" bindtap="goToIndex">去点餐</button>
+  </view>
+</view>

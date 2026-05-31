@@ -1,0 +1,34 @@
+<view class="container">
+  <view class="category-bar" wx:if="{{categories.length > 0}}">
+    <view class="category-item {{currentCategory === '' ? 'active' : ''}}" 
+          bindtap="onCategoryChange" data-category="">
+      全部
+    </view>
+    <view class="category-item {{currentCategory === item ? 'active' : ''}}" 
+          wx:for="{{categories}}" wx:key="index" 
+          bindtap="onCategoryChange" data-category="{{item}}">
+      {{item}}
+    </view>
+  </view>
+
+  <view class="food-list">
+    <view class="food-item" wx:for="{{foodList}}" wx:key="id">
+      <image class="food-image" 
+             src="{{item.image}}" 
+             mode="aspectFill"
+             binderror="onImageError"
+             data-index="{{index}}">
+      </image>
+      <view class="food-info">
+        <text class="food-name">{{item.name}}</text>
+        <text class="food-price">¥{{item.price}}</text>
+        <text class="food-desc">{{item.description}}</text>
+      </view>
+      <button class="add-btn" bindtap="addToCart" data-id="{{item.id}}">+ 加入</button>
+    </view>
+  </view>
+
+  <view class="cart-bar" bindtap="goToCart">
+    <text>🛒 购物车 ({{cartCount}})</text>
+  </view>
+</view>

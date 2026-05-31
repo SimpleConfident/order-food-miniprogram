@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="food-info">
+    <image class="food-image" src="{{foodInfo.image}}" mode="aspectFill"></image>
+    <view class="food-detail">
+      <text class="food-name">{{foodInfo.name}}</text>
+      <text class="food-price">¥{{foodInfo.price}}</text>
+    </view>
+  </view>
+
+  <view class="rating-section">
+    <text class="section-title">评分</text>
+    <view class="stars">
+      <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" 
+            class="star {{index < rating ? 'active' : ''}}"
+            bindtap="setRating" data-rating="{{index + 1}}">★</text>
+    </view>
+  </view>
+
+  <view class="content-section">
+    <text class="section-title">评价内容</text>
+    <textarea class="textarea" 
+              placeholder="分享你的用餐体验..." 
+              maxlength="200"
+              bindinput="onContentInput"
+              value="{{content}}">
+    </textarea>
+    <text class="char-count">{{content.length}}/200</text>
+  </view>
+
+  <view class="images-section">
+    <text class="section-title">添加图片（选填）</text>
+    <view class="image-list">
+      <view class="image-item" wx:for="{{images}}" wx:key="index">
+        <image src="{{item}}" mode="aspectFill"></image>
+        <view class="delete-btn" catchtap="deleteImage" data-index="{{index}}">✕</view>
+      </view>
+      <view class="add-image" wx:if="{{images.length < 6}}" bindtap="chooseImage">
+        <text>+</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="submit-btn" bindtap="submitReview">发表评价</button>
+</view>

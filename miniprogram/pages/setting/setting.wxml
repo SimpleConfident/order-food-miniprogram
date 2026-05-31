@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="setting-list">
+    <view class="setting-item" bindtap="clearCache">
+      <view class="item-left">
+        <text class="item-icon">🗑️</text>
+        <text class="item-label">清空缓存</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+
+    <view class="setting-item" bindtap="goToAddress">
+      <view class="item-left">
+        <text class="item-icon">📍</text>
+        <text class="item-label">收货地址管理</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+
+    <view class="setting-item" bindtap="aboutUs">
+      <view class="item-left">
+        <text class="item-icon">ℹ️</text>
+        <text class="item-label">关于我们</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+
+    <view class="setting-item">
+      <view class="item-left">
+        <text class="item-icon">📱</text>
+        <text class="item-label">当前版本</text>
+      </view>
+      <text class="version">v1.0.0</text>
+    </view>
+  </view>
+
+  <view class="logout-section" wx:if="{{isLogin}}">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+</view>

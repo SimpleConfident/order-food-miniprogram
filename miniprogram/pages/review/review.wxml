@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="filter-bar">
+    <view class="filter-item {{sortType === 'latest' ? 'active' : ''}}" bindtap="switchSort" data-type="latest">最新</view>
+    <view class="filter-item {{sortType === 'hottest' ? 'active' : ''}}" bindtap="switchSort" data-type="hottest">最热</view>
+  </view>
+
+  <view class="review-list" wx:if="{{reviewList.length > 0}}">
+    <view class="review-item" wx:for="{{reviewList}}" wx:key="id">
+      <view class="review-header">
+        <image class="avatar" src="{{item.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+        <view class="user-info">
+          <text class="nickname">{{item.nickname || '匿名用户'}}</text>
+          <text class="time">{{item.create_time}}</text>
+        </view>
+        <view class="rating">
+          <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="star {{index < item.rating ? 'active' : ''}}">★</text>
+        </view>
+      </view>
+      <view class="review-content">{{item.content}}</view>
+      <view class="review-images" wx:if="{{item.images && item.images.length > 0}}">
+        <image wx:for="{{item.images}}" wx:key="index" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}" data-urls="{{item.images}}"></image>
+      </view>
+      <view class="review-actions">
+        <view class="action {{item.userLiked ? 'active' : ''}}" bindtap="handleLike" data-id="{{item.id}}">
+          <text class="icon">👍</text>
+          <text class="count">{{item.like_count}}</text>
+        </view>
+        <view class="action {{item.userDisliked ? 'active' : ''}}" bindtap="handleDislike" data-id="{{item.id}}">
+          <text class="icon">👎</text>
+          <text class="count">{{item.dislike_count}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">暂无评价</text>
+    <text class="empty-tip">成为第一个评价的人吧</text>
+  </view>
+
+  <view class="load-more" wx:if="{{hasMore}}">
+    <button class="load-btn" bindtap="loadMore" wx:if="{{!loadingMore}}">加载更多</button>
+    <text class="loading" wx:else>加载中...</text>
+  </view>
+</view>

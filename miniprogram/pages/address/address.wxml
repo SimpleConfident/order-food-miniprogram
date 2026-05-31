@@ -1,0 +1,57 @@
+<view class="container">
+  <view class="address-list" wx:if="{{addressList.length > 0}}">
+    <view class="address-item {{item.isDefault ? 'default' : ''}}" 
+          wx:for="{{addressList}}" wx:key="id"
+          bindtap="selectAddress" data-address="{{item}}">
+      <view class="address-info">
+        <view class="address-user">
+          <text class="name">{{item.name}}</text>
+          <text class="phone">{{item.phone}}</text>
+        </view>
+        <text class="address-detail">{{item.province}} {{item.city}} {{item.district}} {{item.detail}}</text>
+      </view>
+      <view class="address-actions">
+        <view class="default-tag" wx:if="{{item.isDefault}}">默认</view>
+        <view class="edit-btn" catchtap="editAddress" data-id="{{item.id}}">编辑</view>
+        <view class="delete-btn" catchtap="deleteAddress" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text class="empty-icon">📍</text>
+    <text class="empty-text">暂无收货地址</text>
+    <text class="empty-tip">添加一个地址，方便下单</text>
+  </view>
+
+  <view class="add-btn" bindtap="addAddress">
+    <text>+ 新增收货地址</text>
+  </view>
+</view>
+
+<view class="modal" wx:if="{{showModal}}" bindtap="hideModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text>{{isEdit ? '编辑地址' : '新增地址'}}</text>
+      <text class="close" bindtap="hideModal">✕</text>
+    </view>
+    <view class="modal-body">
+      <input class="input" placeholder="收货人姓名" value="{{formData.name}}" bindinput="onNameInput"/>
+      <input class="input" placeholder="手机号码" value="{{formData.phone}}" bindinput="onPhoneInput" type="number"/>
+      <picker mode="region" bindchange="onRegionChange">
+        <view class="input picker">
+          {{formData.province ? formData.province + ' ' + formData.city + ' ' + formData.district : '请选择省市区'}}
+        </view>
+      </picker>
+      <input class="input" placeholder="详细地址" value="{{formData.detail}}" bindinput="onDetailInput"/>
+      <view class="switch-row">
+        <text>设为默认地址</text>
+        <switch checked="{{formData.isDefault}}" bindchange="onDefaultChange"/>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="cancel-btn" bindtap="hideModal">取消</button>
+      <button class="confirm-btn" bindtap="saveAddress">保存</button>
+    </view>
+  </view>
+</view>

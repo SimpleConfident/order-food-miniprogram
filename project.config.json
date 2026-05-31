@@ -1,0 +1,15 @@
+{
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "appid": "wx08202de75d555f39",
+  "projectname": "order-food-miniprogram",
+  "libVersion": "2.25.0",
+  "condition": {}
+}
